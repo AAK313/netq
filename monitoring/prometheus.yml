@@ -1,0 +1,13 @@
+global: {scrape_interval: 10s, evaluation_interval: 10s}
+rule_files: [/etc/prometheus/alerts.yml]
+scrape_configs:
+  - job_name: netq-api
+    kubernetes_sd_configs:
+      - role: pod
+        namespaces: {names: [netq]}
+    relabel_configs:
+      - source_labels: [__meta_kubernetes_pod_label_app]
+        regex: api
+        action: keep
+      - source_labels: [__meta_kubernetes_pod_name]
+        target_label: pod

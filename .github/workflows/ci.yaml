@@ -34,3 +34,13 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - if: github.ref == 'refs/heads/main'
         run: docker push "$IMAGE:$GITHUB_SHA"
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: [self-hosted, k3s]
+    steps:
+      - uses: actions/checkout@v5
+      - run: ./deploy.sh "$GITHUB_SHA"
+        env:
+          KUBECONFIG: /home/runner/.kube/config

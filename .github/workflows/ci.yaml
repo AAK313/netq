@@ -41,6 +41,6 @@ jobs:
     runs-on: [self-hosted, k3s]
     steps:
       - uses: actions/checkout@v5
-      - run: ./deploy.sh "$GITHUB_SHA"
+      - run: PATH="$PATH:/usr/local/bin" ./deploy.sh "$GITHUB_SHA"
         env:
           KUBECONFIG: /home/runner/.kube/config
